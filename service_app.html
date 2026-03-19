@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Service — VYTALIZE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* STEP NAV */
+    .app-srv { }
+    .app-srv-inner { display: grid; grid-template-columns: 220px 1fr; gap: 0; min-height: 80vh; }
+    .step-nav {
+      background: var(--card); border-right: 1px solid var(--border);
+      padding: 48px 0; display: flex; flex-direction: column; gap: 2px;
+      position: sticky; top: 80px; align-self: start;
+    }
+    .step-nav-item {
+      padding: 18px 28px; font-family: 'Unbounded', sans-serif;
+      font-size: 12px; font-weight: 700; line-height: 1.4;
+      color: var(--muted); cursor: pointer; border-left: 3px solid transparent;
+      transition: all .25s;
+    }
+    .step-nav-item:hover, .step-nav-item.active { color: var(--text); border-left-color: var(--lime); background: rgba(200,255,0,.04); }
+    .step-num-tag { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); display: block; margin-bottom: 4px; }
+
+    .steps-content { padding: 48px 64px; }
+    .step-block {
+      padding: 48px 0; border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .step-block:last-child { border-bottom: none; }
+    .step-left {}
+    .step-step-tag {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--lime); font-weight: 700; margin-bottom: 12px;
+    }
+    .step-block h2 { font-family:'Unbounded',sans-serif; font-size:28px; font-weight:900; line-height:1.2; margin-bottom:20px; }
+    .step-block p { font-size:15px; color:var(--muted); line-height:1.8; }
+    .step-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+    .s-tag { padding:6px 14px; border-radius:100px; font-size:12px; font-weight:600; background:rgba(200,255,0,.08); color:var(--lime); border:1px solid rgba(200,255,0,.15); }
+    .step-cta { margin-top:32px; display:inline-flex; }
+    .step-right {
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px 32px;
+      position: relative; overflow: hidden;
+    }
+    .step-icon-big { font-size: 64px; color: rgba(200,255,0,.1); margin-bottom: 24px; display: block; }
+    .step-right h4 { font-family:'Unbounded',sans-serif; font-size:16px; font-weight:700; margin-bottom:16px; }
+    .step-feature-list { display:flex; flex-direction:column; gap:10px; }
+    .sfl { display:flex; align-items:center; gap:12px; font-size:14px; color:var(--muted); }
+    .sfl::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--lime); flex-shrink:0; }
+
+    @media(max-width:1024px){
+      .app-srv-inner { grid-template-columns:1fr; }
+      .step-nav { position:static; flex-direction:row; flex-wrap:wrap; border-right:none; border-bottom:1px solid var(--border); padding:20px 16px; }
+      .step-nav-item { border-left:none; border-bottom:3px solid transparent; }
+      .steps-content { padding:40px 32px; }
+      .step-block { grid-template-columns:1fr; gap:28px; }
+    }
+    @media(max-width:640px){ .steps-content { padding:24px; } }
+  </style>
+</head>
+<body>
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+<div id="pre"><div class="pname">VYTALIZE</div><div class="pbar"><div class="pfill"></div></div></div>
+<button id="st" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<header id="hdr">
+  <a href="index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L14.6 9.4H22L16.1 13.9L18.7 21.3L12 16.7L5.3 21.3L7.9 13.9L2 9.4H9.4Z"/></svg></div>VYTALIZE</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="application.html">App</a>
+    <a href="about.html">About</a>
+    <a href="service.html">Services</a>
+    <a href="service_app.html" class="active">App Service</a>
+    <a href="contact.html" class="nav-btn">Contact</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-content">
+    <div class="sec-tag">App Service</div>
+    <h1 class="reveal" style="font-family:'Unbounded',sans-serif;font-size:clamp(40px,7vw,100px);font-weight:900;line-height:.9;">
+      APP<br><span style="background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">SERVICES</span>
+    </h1>
+    <p class="reveal">Six seamless steps that take you from registration to finding your pharmacy — all inside VYTALIZE.</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="m-item">REGISTER<span class="dot"></span></div>
+    <div class="m-item">FIND DOCTOR<span class="dot"></span></div>
+    <div class="m-item">GET PRESCRIPTION<span class="dot"></span></div>
+    <div class="m-item">VERIFY SAFETY<span class="dot"></span></div>
+    <div class="m-item">ALTERNATIVES<span class="dot"></span></div>
+    <div class="m-item">FIND PHARMACY<span class="dot"></span></div>
+    <div class="m-item">REGISTER<span class="dot"></span></div>
+    <div class="m-item">FIND DOCTOR<span class="dot"></span></div>
+    <div class="m-item">GET PRESCRIPTION<span class="dot"></span></div>
+    <div class="m-item">VERIFY SAFETY<span class="dot"></span></div>
+    <div class="m-item">ALTERNATIVES<span class="dot"></span></div>
+    <div class="m-item">FIND PHARMACY<span class="dot"></span></div>
+  </div>
+</div>
+
+<section class="app-srv" style="padding:0 0 120px;">
+  <div class="app-srv-inner">
+    <div class="step-nav">
+      <div class="step-nav-item active"><span class="step-num-tag">01</span>Register</div>
+      <div class="step-nav-item"><span class="step-num-tag">02</span>Find Doctor</div>
+      <div class="step-nav-item"><span class="step-num-tag">03</span>Get Prescription</div>
+      <div class="step-nav-item"><span class="step-num-tag">04</span>Verify Safety</div>
+      <div class="step-nav-item"><span class="step-num-tag">05</span>Alternatives</div>
+      <div class="step-nav-item"><span class="step-num-tag">06</span>Find Pharmacy</div>
+    </div>
+    <div class="steps-content">
+
+      <div class="step-block reveal">
+        <div class="step-left">
+          <div class="step-step-tag">Step 01</div>
+          <h2>Register on VYTALIZE</h2>
+          <p>Create a free account on our web platform or smartphone app. Complete your health profile in minutes to unlock every feature VYTALIZE has to offer — consultations, prescriptions, and pharmacy search all await.</p>
+          <div class="step-tags">
+            <span class="s-tag">Free Account</span>
+            <span class="s-tag">Web + Mobile</span>
+            <span class="s-tag">2 Minutes</span>
+          </div>
+          <a href="contact.html" class="btn-primary step-cta" style="padding:12px 28px;font-size:13px;">Sign Up Free <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="step-right">
+          <span class="step-icon-big"><i class="fas fa-user-plus"></i></span>
+          <h4>What you get on registration</h4>
+          <div class="step-feature-list">
+            <div class="sfl">Full platform access</div>
+            <div class="sfl">Personal health profile</div>
+            <div class="sfl">Doctor search & booking</div>
+            <div class="sfl">Prescription history vault</div>
+            <div class="sfl">AI-powered recommendations</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-block reveal">
+        <div class="step-left">
+          <div class="step-step-tag">Step 02</div>
+          <h2>Find the Right Doctor</h2>
+          <p>Use our smart search to find doctors by specialty, location, rating, or availability. Every doctor on VYTALIZE is verified and rated by real patients. Book a consultation in under 60 seconds.</p>
+          <div class="step-tags"><span class="s-tag">Smart Search</span><span class="s-tag">Verified Doctors</span><span class="s-tag">Instant Booking</span></div>
+        </div>
+        <div class="step-right">
+          <span class="step-icon-big"><i class="fas fa-magnifying-glass"></i></span>
+          <h4>Search filters available</h4>
+          <div class="step-feature-list">
+            <div class="sfl">Search by specialty</div>
+            <div class="sfl">Filter by distance</div>
+            <div class="sfl">Sort by rating</div>
+            <div class="sfl">Check availability calendar</div>
+            <div class="sfl">Chat or video options</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-block reveal">
+        <div class="step-left">
+          <div class="step-step-tag">Step 03</div>
+          <h2>Get Your Prescription</h2>
+          <p>After your consultation, your doctor sends a fully digital, AI-verified prescription directly to your VYTALIZE account. No handwriting, no errors — crystal clear every time.</p>
+          <div class="step-tags"><span class="s-tag">Digital Prescription</span><span class="s-tag">AI Verified</span><span class="s-tag">Error-Free</span></div>
+        </div>
+        <div class="step-right">
+          <span class="step-icon-big"><i class="fas fa-file-medical"></i></span>
+          <h4>Prescription features</h4>
+          <div class="step-feature-list">
+            <div class="sfl">Clear digital format</div>
+            <div class="sfl">Stored in your vault</div>
+            <div class="sfl">Shareable with pharmacies</div>
+            <div class="sfl">Dosage instructions included</div>
+            <div class="sfl">Refill reminders</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-block reveal">
+        <div class="step-left">
+          <div class="step-step-tag">Step 04</div>
+          <h2>Verify Drug Safety</h2>
+          <p>AI scans every prescription for dangerous drug-to-drug interactions before it is confirmed. Our pharmaceutical database covers over 10,000 compounds — your safety is non-negotiable.</p>
+          <div class="step-tags"><span class="s-tag">AI Safety Check</span><span class="s-tag">10k+ Drugs</span><span class="s-tag">Real-Time</span></div>
+        </div>
+        <div class="step-right">
+          <span class="step-icon-big"><i class="fas fa-shield-halved"></i></span>
+          <h4>Safety checks performed</h4>
+          <div class="step-feature-list">
+            <div class="sfl">Drug-drug interaction scan</div>
+            <div class="sfl">Allergy conflict check</div>
+            <div class="sfl">Dosage validation</div>
+            <div class="sfl">Condition-drug compatibility</div>
+            <div class="sfl">Doctor alert if issue found</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-block reveal">
+        <div class="step-left">
+          <div class="step-step-tag">Step 05</div>
+          <h2>Find Alternatives</h2>
+          <p>If a medication is unavailable, contraindicated, or has interactions, VYTALIZE instantly suggests safe and effective alternatives from our curated pharmaceutical database.</p>
+          <div class="step-tags"><span class="s-tag">Smart Alternatives</span><span class="s-tag">Same Efficacy</span><span class="s-tag">Doctor Approved</span></div>
+        </div>
+        <div class="step-right">
+          <span class="step-icon-big"><i class="fas fa-rotate"></i></span>
+          <h4>Alternative suggestions include</h4>
+          <div class="step-feature-list">
+            <div class="sfl">Generic equivalents</div>
+            <div class="sfl">Same active ingredient options</div>
+            <div class="sfl">Pricing comparison</div>
+            <div class="sfl">Availability near you</div>
+            <div class="sfl">Doctor re-approval flow</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-block reveal">
+        <div class="step-left">
+          <div class="step-step-tag">Step 06</div>
+          <h2>Search for Pharmacy</h2>
+          <p>Using your prescription, VYTALIZE locates every nearby pharmacy that has your exact medications in stock. Get directions, call ahead, or request delivery — your choice.</p>
+          <div class="step-tags"><span class="s-tag">Live Stock</span><span class="s-tag">Map View</span><span class="s-tag">Delivery Option</span></div>
+          <a href="contact.html" class="btn-primary step-cta" style="padding:12px 28px;font-size:13px;">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="step-right">
+          <span class="step-icon-big"><i class="fas fa-store"></i></span>
+          <h4>Pharmacy search features</h4>
+          <div class="step-feature-list">
+            <div class="sfl">Real-time stock levels</div>
+            <div class="sfl">Distance & map view</div>
+            <div class="sfl">Pharmacy ratings</div>
+            <div class="sfl">Operating hours</div>
+            <div class="sfl">Direct call button</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><a href="index.html" class="logo">VYTALIZE</a><p>Redefining healthcare with AI, connectivity, and compassion.</p><div class="footer-socials"><a href="#" class="f-social"><i class="fab fa-facebook-f"></i></a><a href="#" class="f-social"><i class="fab fa-twitter"></i></a><a href="#" class="f-social"><i class="fab fa-instagram"></i></a><a href="#" class="f-social"><i class="fab fa-linkedin-in"></i></a></div></div>
+    <div class="footer-col"><h5>Platform</h5><ul><li><a href="about.html">About Us</a></li><li><a href="service.html">Services</a></li><li><a href="application.html">Mobile App</a></li></ul></div>
+    <div class="footer-col"><h5>Support</h5><ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">+(20) 100 000 000</a></li><li><a href="#">hello@vytalize.io</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024–2025 VYTALIZE. Founded by <a href="about.html">Atharv Deshmukh</a>.</p>
+    <p style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);">v2.0.0</p>
+  </div>
+</footer>
+
+<script>
+  setTimeout(()=>document.getElementById('pre').classList.add('out'),2200);
+  const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
+  document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},80);});
+  const hdr=document.getElementById('hdr'),st=document.getElementById('st');
+  window.addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',window.scrollY>60);st.classList.toggle('vis',window.scrollY>300);});
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  // Active step nav
+  const navItems = document.querySelectorAll('.step-nav-item');
+  const blocks = document.querySelectorAll('.step-block');
+  window.addEventListener('scroll', () => {
+    blocks.forEach((b, i) => {
+      const rect = b.getBoundingClientRect();
+      if (rect.top < window.innerHeight/2 && rect.bottom > 0) {
+        navItems.forEach(n => n.classList.remove('active'));
+        if (navItems[i]) navItems[i].classList.add('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>

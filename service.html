@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — VYTALIZE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .srv-full { background: var(--card); }
+    .srv-header { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 72px; }
+    .srv-header p { color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .srv-list { display: flex; flex-direction: column; gap: 2px; }
+    .srv-item {
+      background: var(--card2); border-radius: 14px;
+      padding: 32px 40px; display: flex; align-items: center; gap: 28px;
+      border: 1px solid transparent; cursor: pointer; transition: all .3s;
+    }
+    .srv-item:hover { border-color: var(--border); background: #1c1c28; padding-left: 52px; }
+    .srv-num { font-family:'Unbounded',sans-serif; font-size:36px; font-weight:900; color:rgba(255,255,255,.05); min-width:64px; transition:color .3s; }
+    .srv-item:nth-child(1):hover .srv-num { color:var(--lime); }
+    .srv-item:nth-child(2):hover .srv-num { color:var(--cyan); }
+    .srv-item:nth-child(3):hover .srv-num { color:var(--pink); }
+    .srv-item:nth-child(4):hover .srv-num { color:var(--orange); }
+    .srv-info h3 { font-family:'Unbounded',sans-serif; font-size:20px; font-weight:700; }
+    .srv-info p { font-size:14px; color:var(--muted); margin-top:8px; line-height:1.6; max-width:600px; }
+    .srv-arrow { margin-left:auto; font-size:20px; color:var(--muted); transition:all .3s; }
+    .srv-item:hover .srv-arrow { color:var(--lime); transform:translateX(10px); }
+
+    /* SERVICE DETAIL CARDS */
+    .srv-detail { }
+    .srv-detail-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; margin-top: 60px; }
+    .sd-card {
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px 36px;
+      position: relative; overflow: hidden; transition: transform .3s;
+    }
+    .sd-card:hover { transform: translateY(-6px); }
+    .sd-card:nth-child(1) { border-top: 3px solid var(--lime); }
+    .sd-card:nth-child(2) { border-top: 3px solid var(--cyan); }
+    .sd-card:nth-child(3) { border-top: 3px solid var(--pink); }
+    .sd-card:nth-child(4) { border-top: 3px solid var(--orange); }
+    .sd-icon { width:56px; height:56px; border-radius:14px; display:grid; place-items:center; font-size:24px; margin-bottom:28px; }
+    .sdi1 { background:rgba(200,255,0,.1); color:var(--lime); }
+    .sdi2 { background:rgba(0,255,224,.1); color:var(--cyan); }
+    .sdi3 { background:rgba(255,60,172,.1); color:var(--pink); }
+    .sdi4 { background:rgba(255,122,26,.1); color:var(--orange); }
+    .sd-card h3 { font-family:'Unbounded',sans-serif; font-size:20px; font-weight:700; margin-bottom:14px; }
+    .sd-card p { font-size:14px; color:var(--muted); line-height:1.75; }
+    .sd-list { margin-top:20px; display:flex; flex-direction:column; gap:8px; }
+    .sd-list li { font-size:13px; color:var(--muted); list-style:none; display:flex; align-items:center; gap:10px; }
+    .sd-list li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--lime); flex-shrink:0; }
+
+    /* CTA */
+    .srv-cta { background: var(--card); text-align: center; }
+    .srv-cta h2 { font-family:'Unbounded',sans-serif; font-size:clamp(28px,4vw,56px); font-weight:900; margin-bottom:20px; }
+    .srv-cta p { color:var(--muted); font-size:16px; max-width:480px; margin:0 auto 40px; line-height:1.7; }
+
+    @media(max-width:1024px){ .srv-header, .srv-detail-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+<div id="pre"><div class="pname">VYTALIZE</div><div class="pbar"><div class="pfill"></div></div></div>
+<button id="st" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<header id="hdr">
+  <a href="index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L14.6 9.4H22L16.1 13.9L18.7 21.3L12 16.7L5.3 21.3L7.9 13.9L2 9.4H9.4Z"/></svg></div>VYTALIZE</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="application.html">App</a>
+    <a href="about.html">About</a>
+    <a href="service.html" class="active">Services</a>
+    <a href="service_app.html">App Service</a>
+    <a href="contact.html" class="nav-btn">Contact</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-content">
+    <div class="sec-tag">What We Offer</div>
+    <h1 class="reveal" style="font-family:'Unbounded',sans-serif;font-size:clamp(48px,8vw,110px);font-weight:900;line-height:.9;">
+      OUR<br><span style="background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">SERVICES</span>
+    </h1>
+    <p class="reveal">Four core services designed to handle every part of your healthcare journey.</p>
+  </div>
+</section>
+
+<!-- SERVICE LIST -->
+<section class="srv-full">
+  <div class="srv-header reveal">
+    <div>
+      <div class="sec-tag">Services</div>
+      <h2 class="sec-title">Everything <span class="grad1">Health</span></h2>
+    </div>
+    <p>We offer a complete healthcare ecosystem — from finding doctors to verifying prescriptions and locating pharmacies, all powered by cutting-edge AI technology.</p>
+  </div>
+  <div class="srv-list reveal">
+    <div class="srv-item"><div class="srv-num">01</div><div class="srv-info"><h3>Connect with Doctors</h3><p>Search, filter, and book appointments with verified doctors near you — chat or video call anytime, any day of the week.</p></div><div class="srv-arrow"><i class="fas fa-arrow-right"></i></div></div>
+    <div class="srv-item"><div class="srv-num">02</div><div class="srv-info"><h3>Apply as a Doctor</h3><p>Join our platform as a licensed physician and reach thousands of patients across the network. Full dashboard provided.</p></div><div class="srv-arrow"><i class="fas fa-arrow-right"></i></div></div>
+    <div class="srv-item"><div class="srv-num">03</div><div class="srv-info"><h3>Pharmacy & Medicines</h3><p>Locate nearby pharmacies with your prescribed medications in stock, live alternatives shown with directions.</p></div><div class="srv-arrow"><i class="fas fa-arrow-right"></i></div></div>
+    <div class="srv-item"><div class="srv-num">04</div><div class="srv-info"><h3>Electronic Prescription</h3><p>AI-verified digital prescriptions that flag drug interactions, eliminate human errors, and suggest safe alternatives.</p></div><div class="srv-arrow"><i class="fas fa-arrow-right"></i></div></div>
+  </div>
+</section>
+
+<!-- DETAIL CARDS -->
+<section class="srv-detail">
+  <div class="reveal">
+    <div class="sec-tag">Deep Dive</div>
+    <h2 class="sec-title">Service <span class="grad3">Details</span></h2>
+  </div>
+  <div class="srv-detail-grid">
+    <div class="sd-card reveal">
+      <div class="sd-icon sdi1"><i class="fas fa-user-doctor"></i></div>
+      <h3>Doctor Connection</h3>
+      <p>Our AI-powered search surfaces the best-matched doctors based on your symptoms, location, and ratings — instantly.</p>
+      <ul class="sd-list">
+        <li>All social communication channels</li>
+        <li>Video & chat consultations</li>
+        <li>Rating & review system</li>
+        <li>Real-time availability calendar</li>
+      </ul>
+    </div>
+    <div class="sd-card reveal">
+      <div class="sd-icon sdi2"><i class="fas fa-briefcase-medical"></i></div>
+      <h3>Doctor Application</h3>
+      <p>Apply to become part of our verified doctor network and access patients from across the platform immediately.</p>
+      <ul class="sd-list">
+        <li>Fast verification process</li>
+        <li>Full doctor dashboard</li>
+        <li>Prescription writing tools</li>
+        <li>Patient management system</li>
+      </ul>
+    </div>
+    <div class="sd-card reveal">
+      <div class="sd-icon sdi3"><i class="fas fa-file-prescription"></i></div>
+      <h3>Electronic Prescription</h3>
+      <p>Digital prescriptions with AI verification — no handwriting errors, no dangerous interactions, no missing doses.</p>
+      <ul class="sd-list">
+        <li>Drug interaction detection</li>
+        <li>Dosage error correction</li>
+        <li>Drug classification database</li>
+        <li>Patient prescription history</li>
+      </ul>
+    </div>
+    <div class="sd-card reveal">
+      <div class="sd-icon sdi4"><i class="fas fa-store"></i></div>
+      <h3>Pharmacy & Medicine</h3>
+      <p>Find the nearest pharmacy that carries your exact prescription, with live stock levels and alternative options.</p>
+      <ul class="sd-list">
+        <li>Real-time stock availability</li>
+        <li>Map of nearby pharmacies</li>
+        <li>Pharmacy classification</li>
+        <li>Alternative medicine suggestions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="srv-cta">
+  <div class="sec-tag" style="justify-content:center;"><span style="width:28px;height:2px;background:var(--lime);border-radius:99px;display:inline-block;"></span>&nbsp;Start Now</div>
+  <h2 class="reveal" style="margin-top:20px;">Register for <span class="grad1">Best</span> Health Care</h2>
+  <p class="reveal">Your health journey starts with one click. Sign up free today.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;" class="reveal">
+    <a href="contact.html" class="btn-primary"><i class="fas fa-user-plus"></i> Sign Up Free</a>
+    <a href="application.html" class="btn-outline"><i class="fas fa-mobile-screen"></i> Download App</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><a href="index.html" class="logo">VYTALIZE</a><p>Redefining healthcare with AI, connectivity, and compassion.</p><div class="footer-socials"><a href="#" class="f-social"><i class="fab fa-facebook-f"></i></a><a href="#" class="f-social"><i class="fab fa-twitter"></i></a><a href="#" class="f-social"><i class="fab fa-instagram"></i></a><a href="#" class="f-social"><i class="fab fa-linkedin-in"></i></a></div></div>
+    <div class="footer-col"><h5>Platform</h5><ul><li><a href="about.html">About Us</a></li><li><a href="service.html">Services</a></li><li><a href="application.html">Mobile App</a></li></ul></div>
+    <div class="footer-col"><h5>Support</h5><ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">+(20) 100 000 000</a></li><li><a href="#">hello@vytalize.io</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024–2025 VYTALIZE. Founded by <a href="about.html">Atharv Deshmukh</a>.</p>
+    <p style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);">v2.0.0</p>
+  </div>
+</footer>
+
+<script>
+  setTimeout(()=>document.getElementById('pre').classList.add('out'),2200);
+  const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
+  document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},80);});
+  const hdr=document.getElementById('hdr'),st=document.getElementById('st');
+  window.addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',window.scrollY>60);st.classList.toggle('vis',window.scrollY>300);});
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

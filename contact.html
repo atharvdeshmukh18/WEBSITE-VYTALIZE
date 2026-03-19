@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — VYTALIZE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-sec { background: var(--card); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; margin-top: 64px; }
+    .contact-info h3 {
+      font-family: 'Unbounded', sans-serif; font-size: 32px; font-weight: 700; line-height: 1.2;
+      margin-bottom: 36px;
+    }
+    .contact-detail { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
+    .cd-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+    }
+    .cd1 { background: rgba(200,255,0,.12); color: var(--lime); }
+    .cd2 { background: rgba(0,255,224,.12); color: var(--cyan); }
+    .cd3 { background: rgba(255,60,172,.12); color: var(--pink); }
+    .cd-text h4 { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; }
+    .cd-text p, .cd-text a { font-size: 14px; color: var(--muted); margin-top: 4px; text-decoration: none; transition: color .25s; }
+    .cd-text a:hover { color: var(--lime); }
+    .contact-form-wrap {
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px 44px;
+      position: relative; overflow: hidden;
+    }
+    .contact-form-wrap::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--grad1); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .form-group label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    .form-group input, .form-group textarea, .form-group select {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px;
+      color: var(--text); font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; transition: border-color .25s, box-shadow .25s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--lime); box-shadow: 0 0 0 3px rgba(200,255,0,.08);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--card2); }
+    .form-submit { width: 100%; margin-top: 8px; justify-content: center; font-size: 14px; }
+
+    @media(max-width:1024px){ .contact-inner { grid-template-columns:1fr; gap:48px; } .form-row { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+<div id="pre"><div class="pname">VYTALIZE</div><div class="pbar"><div class="pfill"></div></div></div>
+<button id="st" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<header id="hdr">
+  <a href="index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L14.6 9.4H22L16.1 13.9L18.7 21.3L12 16.7L5.3 21.3L7.9 13.9L2 9.4H9.4Z"/></svg></div>VYTALIZE</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="application.html">App</a>
+    <a href="about.html">About</a>
+    <a href="service.html">Services</a>
+    <a href="service_app.html">App Service</a>
+    <a href="contact.html" class="nav-btn active">Contact</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-content">
+    <div class="sec-tag">Get In Touch</div>
+    <h1 class="reveal" style="font-family:'Unbounded',sans-serif;font-size:clamp(48px,8vw,110px);font-weight:900;line-height:.9;">
+      LET'S<br><span style="background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">CONNECT</span>
+    </h1>
+    <p class="reveal">We'd love to hear from you. Reach out and we'll get back to you within 24 hours.</p>
+  </div>
+</section>
+
+<section class="contact-sec">
+  <div class="reveal">
+    <div class="sec-tag">Contact Us</div>
+    <h2 class="sec-title">Say <span class="grad1">Hello</span></h2>
+  </div>
+  <div class="contact-inner">
+    <div class="reveal">
+      <h3>Don't be shy —<br>reach out anytime</h3>
+      <div class="contact-detail">
+        <div class="cd-icon cd1"><i class="fas fa-phone"></i></div>
+        <div class="cd-text"><h4>Phone</h4><a href="tel:+201000000">+(20) 100 000 000</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon cd2"><i class="fas fa-envelope"></i></div>
+        <div class="cd-text"><h4>Email</h4><a href="mailto:hello@vytalize.io">hello@vytalize.io</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon cd3"><i class="fas fa-location-dot"></i></div>
+        <div class="cd-text"><h4>Location</h4><p>Pune, Maharashtra, India</p></div>
+      </div>
+      <div style="margin-top:40px;">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;letter-spacing:1px;text-transform:uppercase;font-weight:500;">Follow Us</p>
+        <div style="display:flex;gap:12px;">
+          <a href="#" class="f-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="f-social"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="f-social"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="f-social"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <form>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Atharv Deshmukh"></div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="hello@example.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+          <div class="form-group"><label>Subject</label><input type="text" placeholder="How can we help?"></div>
+        </div>
+        <div class="form-group">
+          <label>I am a</label>
+          <select><option>Patient</option><option>Doctor</option><option>Pharmacy</option><option>Partner</option><option>Press</option></select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us what's on your mind..."></textarea></div>
+        <button type="submit" class="btn-primary form-submit">Send Message <i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><a href="index.html" class="logo">VYTALIZE</a><p>Redefining healthcare with AI, connectivity, and compassion.</p><div class="footer-socials"><a href="#" class="f-social"><i class="fab fa-facebook-f"></i></a><a href="#" class="f-social"><i class="fab fa-twitter"></i></a><a href="#" class="f-social"><i class="fab fa-instagram"></i></a><a href="#" class="f-social"><i class="fab fa-linkedin-in"></i></a></div></div>
+    <div class="footer-col"><h5>Platform</h5><ul><li><a href="about.html">About Us</a></li><li><a href="service.html">Services</a></li><li><a href="application.html">Mobile App</a></li></ul></div>
+    <div class="footer-col"><h5>Support</h5><ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><ul><li><a href="#">+(20) 100 000 000</a></li><li><a href="#">hello@vytalize.io</a></li><li><a href="#">Pune, India</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024–2025 VYTALIZE. All rights reserved. Founded by <a href="about.html">Atharv Deshmukh</a>.</p>
+    <p style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);">v2.0.0</p>
+  </div>
+</footer>
+
+<script>
+  setTimeout(()=>document.getElementById('pre').classList.add('out'),2200);
+  const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
+  document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},80);});
+  const hdr=document.getElementById('hdr'),st=document.getElementById('st');
+  window.addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',window.scrollY>60);st.classList.toggle('vis',window.scrollY>300);});
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
